@@ -29,14 +29,11 @@ if nargin > 1
 end
 
 % extract the name and the path of the function to edit
-fname = varargin{:};
-[fpath, fname] = fileparts(fname);
-if isempty(fpath)
-    fpath = pwd;
-end
+funName = varargin{1};
+fileName = ['test_' funName];
 
 % opens a new document in the editor
-edit(fullfile(fpath, fname));
+edit(fileName);
 
 try
     % get editor active document
